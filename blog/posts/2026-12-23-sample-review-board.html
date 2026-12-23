@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>샘플 POC: 팀 리뷰 보드 설계 · Penbell Tech Note</title>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../index.html">
+        <strong>Penbell Tech Note</strong>
+        <span>기술 기록과 프로토타입</span>
+      </a>
+      <nav>
+        <a href="../../index.html">홈</a>
+        <a href="../index.html" aria-current="page">블로그</a>
+        <a href="../../poc/index.html">POC</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+      <span class="badge test">TEST</span>
+      <p class="meta">2026-12-23 · 실험 · 테스트 게시</p>
+      <h1>샘플 POC: 팀 리뷰 보드 설계</h1>
+      <p>POC를 팀에 공유할 때는 “무엇을 확인하려는가”를 글에 먼저 적고, 같은 내용을 화면에서 바로 눌러 보게 합니다. 이 글은 그 작성 방식을 보여 주는 테스트 문서입니다.</p>
+
+      <h2>가설</h2>
+      <p>팀원이 POC를 본 뒤 의견, 판정, 다음 액션을 한 화면에서 남기면 메신저에 흩어진 피드백을 줄일 수 있습니다.</p>
+
+      <h2>이번 프로토타입 범위</h2>
+      <ul>
+        <li>이름, 판정, 의견, 다음 액션을 입력합니다.</li>
+        <li>등록한 내용은 브라우저 localStorage에만 저장합니다.</li>
+        <li>서버, 로그인, 실시간 공유는 이번 범위에 넣지 않습니다.</li>
+      </ul>
+
+      <h2>팀원에게 부탁할 확인</h2>
+      <ol>
+        <li><a href="../../poc/team-review-board/index.html">팀 리뷰 보드</a>를 엽니다.</li>
+        <li>테스트 의견 2건을 등록합니다.</li>
+        <li>판정 값이 목록에 그대로 보이는지 확인합니다.</li>
+        <li>초기화 버튼으로 샘플 데이터가 지워지는지 확인합니다.</li>
+      </ol>
+
+      <h2>테스트 기록</h2>
+      <pre><code>시나리오: 첫 방문자가 의견 1건을 남긴다
+입력: 이름=테스트팀원, 판정=보류, 의견=모바일에서 입력칸이 좁다
+기대: 목록 맨 위에 같은 내용이 보인다
+결과: 샘플 페이지에서 확인 가능</code></pre>
+
+      <p>실제 과제 POC를 올릴 때도 가설, 범위, 확인 항목, 화면 링크를 이 순서로 유지합니다.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Penbell Tech Note · <span data-year></span></span>
+      <a href="../index.html">목록으로</a>
+    </div>
+  </footer>
+  <script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>팀 리뷰 보드 POC · Penbell Tech Note</title>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../index.html">
+        <strong>Penbell Tech Note</strong>
+        <span>기술 기록과 프로토타입</span>
+      </a>
+      <nav>
+        <a href="../../index.html">홈</a>
+        <a href="../../blog/index.html">블로그</a>
+        <a href="../index.html" aria-current="page">POC</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap poc-shell">
+    <section class="page-head">
+      <span class="badge test">TEST POC</span>
+      <h1>팀 리뷰 보드</h1>
+      <p class="lead">POC 화면을 확인한 뒤 의견과 판정을 남기는 샘플입니다. 데이터는 이 브라우저에만 저장됩니다.</p>
+    </section>
+
+    <p class="note">관련 설명: <a href="../../blog/posts/2026-12-23-sample-review-board.html">샘플 POC: 팀 리뷰 보드 설계</a></p>
+
+    <section class="poc-layout">
+      <form class="panel stack" id="review-form">
+        <h2>의견 등록</h2>
+        <label>이름
+          <input id="name" name="name" maxlength="40" required placeholder="예: 테스트팀원" />
+        </label>
+        <label>판정
+          <select id="decision" name="decision">
+            <option value="진행">진행</option>
+            <option value="보류">보류</option>
+            <option value="수정 후 재검토">수정 후 재검토</option>
+          </select>
+        </label>
+        <label>의견
+          <textarea id="comment" name="comment" rows="4" required placeholder="화면에서 확인한 내용을 적어 주세요."></textarea>
+        </label>
+        <label>다음 액션
+          <input id="next" name="next" maxlength="80" placeholder="예: 모바일 레이아웃 수정" />
+        </label>
+        <button class="btn" type="submit">의견 남기기</button>
+      </form>
+
+      <section class="panel stack">
+        <h2>등록된 의견</h2>
+        <div id="review-list" class="stack"></div>
+        <button class="btn secondary" id="reset-btn" type="button">테스트 데이터 초기화</button>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Penbell Tech Note · <span data-year></span></span>
+      <a href="../index.html">POC 목록</a>
+    </div>
+  </footer>
+  <script src="../../assets/js/site.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
