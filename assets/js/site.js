@@ -33,9 +33,16 @@ function applySidebar(state) {
   localStorage.setItem(SIDEBAR_KEY, state);
   document.querySelectorAll("[data-sidebar-toggle]").forEach((button) => {
     const open = state === "open";
-    button.textContent = open ? "메뉴 닫기" : "메뉴 열기";
+    const role = button.getAttribute("data-sidebar-toggle");
     button.setAttribute("aria-expanded", open ? "true" : "false");
-    button.setAttribute("aria-label", open ? "왼쪽 메뉴 닫기" : "왼쪽 메뉴 열기");
+    if (role === "open") {
+      button.hidden = open;
+      button.textContent = "메뉴 열기";
+      button.setAttribute("aria-label", "왼쪽 메뉴 열기");
+    } else {
+      button.textContent = "접기";
+      button.setAttribute("aria-label", "왼쪽 메뉴 접기");
+    }
   });
 }
 

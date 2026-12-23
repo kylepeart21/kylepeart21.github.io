@@ -14,24 +14,27 @@
       document.documentElement.setAttribute("data-sidebar", sidebar === "closed" ? "closed" : "open");
     })();
   </script>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=20261223c" />
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261223d" />
 </head>
 <body data-root="../../">
   <div class="app-frame">
     <aside class="app-side" id="app-side">
-      <a class="side-brand" href="../../index.html">
-        <strong>Penbell Tech Note</strong>
-        <span>기술 기록과 프로토타입</span>
-      </a>
+      <div class="side-top">
+        <a class="side-brand" href="../../index.html">
+          <strong>Penbell Tech Note</strong>
+          <span>기술 기록과 프로토타입</span>
+        </a>
+        <button class="sidebar-toggle" type="button" data-sidebar-toggle="close" aria-controls="app-side">접기</button>
+      </div>
       <label class="side-search">
         <span>검색</span>
-        <input id="blog-search" type="search" placeholder="키워드, 부분 문자열, #해시태그" autocomplete="off" />
+        <input id="blog-search" type="search" placeholder="페이지, 문서 내용 검색" autocomplete="off" />
       </label>
-      <div id="search-results" class="search-results" hidden></div>
       <nav id="page-tree" aria-label="페이지 목록"></nav>
     </aside>
 
     <div class="app-main">
+      <button class="sidebar-reopen" type="button" data-sidebar-toggle="open" aria-controls="app-side" hidden>메뉴 열기</button>
       <header class="site-header">
         <div class="wrap">
           <a class="brand" href="../../index.html">
@@ -44,7 +47,6 @@
               <a href="../index.html" aria-current="page">블로그</a>
               <a href="../../poc/index.html">POC</a>
             </nav>
-            <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="app-side">메뉴 닫기</button>
             <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
           </div>
         </div>
@@ -55,12 +57,6 @@
           <span class="badge test">TEST</span>
           <p class="meta">2026-12-23 · 운영 · 테스트 게시</p>
           <h1>기술 블로그와 POC 운영 체계</h1>
-          <div class="hit-tags">
-            <a class="tag" href="../index.html?q=%23GitHubPages">#GitHubPages</a>
-            <a class="tag" href="../index.html?q=%23POC">#POC</a>
-            <a class="tag" href="../index.html?q=%23운영">#운영</a>
-            <a class="tag" href="../index.html?q=%23배포">#배포</a>
-          </div>
           <p>이 글은 GitHub Pages 배포와 팀 공유 흐름을 확인하기 위한 샘플입니다. 실제 기술 검토가 시작되면 같은 형식으로 본문을 교체하면 됩니다.</p>
 
           <h2>목표</h2>
@@ -106,8 +102,8 @@
       </footer>
     </div>
   </div>
-  <script src="../../assets/js/site.js?v=20261223c"></script>
-  <script src="../../assets/js/catalog.js?v=20261223c"></script>
-  <script src="../../assets/js/blog-nav.js?v=20261223c"></script>
+  <script src="../../assets/js/site.js?v=20261223d"></script>
+  <script src="../../assets/js/catalog.js?v=20261223d"></script>
+  <script src="../../assets/js/blog-nav.js?v=20261223d"></script>
 </body>
 </html>
