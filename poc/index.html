@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>POC · Penbell Tech Note</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("penbell-tech-note-theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <link rel="stylesheet" href="../assets/css/site.css" />
 </head>
 <body>
@@ -14,11 +21,14 @@
         <strong>Penbell Tech Note</strong>
         <span>기술 기록과 프로토타입</span>
       </a>
-      <nav>
-        <a href="../index.html">홈</a>
-        <a href="../blog/index.html">블로그</a>
-        <a href="./index.html" aria-current="page">POC</a>
-      </nav>
+      <div class="header-actions">
+        <nav>
+          <a href="../index.html">홈</a>
+          <a href="../blog/index.html">블로그</a>
+          <a href="./index.html" aria-current="page">POC</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
+      </div>
     </div>
   </header>
 
@@ -51,6 +61,7 @@
       <span>Penbell Tech Note · <span data-year></span></span>
       <a href="../index.html">홈으로</a>
     </div>
+    <p class="footer-motto">우주만큼 바다만큼 모래만큼</p>
   </footer>
   <script src="../assets/js/site.js"></script>
 </body>

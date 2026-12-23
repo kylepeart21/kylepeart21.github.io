@@ -6,20 +6,34 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Penbell Tech Note</title>
   <meta name="description" content="기술 블로그와 팀 POC를 GitHub Pages로 운영하는 공간입니다." />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("penbell-tech-note-theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <link rel="stylesheet" href="./assets/css/site.css" />
 </head>
 <body>
+  <div class="cover">
+    <img src="./assets/img/ocean-cover.png" alt="푸른 바다 위에서 내려다본 고래" />
+  </div>
+
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="./index.html">
         <strong>Penbell Tech Note</strong>
         <span>기술 기록과 프로토타입</span>
       </a>
-      <nav>
-        <a href="./index.html" aria-current="page">홈</a>
-        <a href="./blog/index.html">블로그</a>
-        <a href="./poc/index.html">POC</a>
-      </nav>
+      <div class="header-actions">
+        <nav>
+          <a href="./index.html" aria-current="page">홈</a>
+          <a href="./blog/index.html">블로그</a>
+          <a href="./poc/index.html">POC</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
+      </div>
     </div>
   </header>
 
@@ -53,6 +67,7 @@
       <span>Penbell Tech Note · <span data-year></span></span>
       <a href="https://github.com/moonjongkim/moonjongkim.github.io">GitHub 저장소</a>
     </div>
+    <p class="footer-motto">우주만큼 바다만큼 모래만큼</p>
   </footer>
   <script src="./assets/js/site.js"></script>
 </body>
