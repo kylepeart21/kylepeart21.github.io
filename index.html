@@ -11,13 +11,15 @@
       var saved = localStorage.getItem("penbell-tech-note-theme");
       var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);
+      var sidebar = localStorage.getItem("penbell-tech-note-sidebar");
+      document.documentElement.setAttribute("data-sidebar", sidebar === "closed" ? "closed" : "open");
     })();
   </script>
-  <link rel="stylesheet" href="./assets/css/site.css?v=20261223b" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261223c" />
 </head>
 <body data-root="./">
   <div class="app-frame">
-    <aside class="app-side">
+    <aside class="app-side" id="app-side">
       <a class="side-brand" href="./index.html">
         <strong>Penbell Tech Note</strong>
         <span>기술 기록과 프로토타입</span>
@@ -47,6 +49,7 @@
               <a href="./blog/index.html">블로그</a>
               <a href="./poc/index.html">POC</a>
             </nav>
+            <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="app-side">메뉴 닫기</button>
             <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
           </div>
         </div>
@@ -82,8 +85,8 @@
       </footer>
     </div>
   </div>
-  <script src="./assets/js/site.js?v=20261223b"></script>
-  <script src="./assets/js/catalog.js?v=20261223b"></script>
-  <script src="./assets/js/blog-nav.js?v=20261223b"></script>
+  <script src="./assets/js/site.js?v=20261223c"></script>
+  <script src="./assets/js/catalog.js?v=20261223c"></script>
+  <script src="./assets/js/blog-nav.js?v=20261223c"></script>
 </body>
 </html>

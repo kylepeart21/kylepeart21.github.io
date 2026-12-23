@@ -14,7 +14,7 @@ html[data-theme="light"] {
   --code-ink: #37352f;
   --input-bg: #ffffff;
   --header-bg: rgba(255, 255, 255, 0.92);
-  --motto: #8d7bb8;
+  --motto: #2f2d28;
   --shadow: none;
   --max: 900px;
   --cover-overlay: linear-gradient(to bottom, rgba(7, 21, 37, 0.08), rgba(7, 21, 37, 0.28));
@@ -35,7 +35,7 @@ html[data-theme="dark"] {
   --code-ink: #d7e6f7;
   --input-bg: #0a1c30;
   --header-bg: rgba(7, 21, 37, 0.92);
-  --motto: #c4b4ea;
+  --motto: #f3f7fc;
   --shadow: none;
   --cover-overlay: linear-gradient(to bottom, rgba(7, 21, 37, 0.12), rgba(7, 21, 37, 0.55));
 }
@@ -121,7 +121,8 @@ a:hover { text-decoration: underline; }
 .site-header nav a:hover { color: var(--ink); text-decoration: none; }
 .site-header nav a[aria-current="page"] { color: var(--ink); }
 
-.theme-toggle {
+.theme-toggle,
+.sidebar-toggle {
   min-height: 32px;
   padding: 0 10px;
   border: 1px solid var(--line);
@@ -132,7 +133,8 @@ a:hover { text-decoration: underline; }
   font-size: 0.82rem;
   cursor: pointer;
 }
-.theme-toggle:hover { background: var(--accent-soft); }
+.theme-toggle:hover,
+.sidebar-toggle:hover { background: var(--accent-soft); }
 
 .hero, .page-head { padding: 48px 0 24px; }
 .kicker {
@@ -219,24 +221,37 @@ article.post ul, article.post ol { padding-left: 1.3rem; }
 
 .site-footer {
   margin-top: auto;
-  padding: 48px 20px 56px;
+  padding: 0 20px 48px;
   text-align: center;
   background: var(--bg);
+}
+.site-footer::before {
+  content: "";
+  display: block;
+  width: min(var(--max), 100%);
+  margin: 0 auto 28px;
+  border-top: 1px solid var(--line);
 }
 .footer-motto {
   margin: 0;
   color: var(--motto);
-  font-family: "Palatino Linotype", Palatino, "Times New Roman", "Batang", serif;
-  font-size: 1.2rem;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 1.08rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .app-frame {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
+}
+html[data-sidebar="closed"] .app-frame {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-sidebar="closed"] .app-side {
+  display: none;
 }
 .app-side {
   position: sticky;
@@ -395,4 +410,5 @@ input, textarea, select {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
+  html[data-sidebar="closed"] .app-side { display: none; }
 }
