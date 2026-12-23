@@ -109,14 +109,14 @@ a:hover { text-decoration: underline; }
   gap: 14px;
 }
 
-nav { display: flex; gap: 14px; }
-nav a {
+.site-header nav { display: flex; gap: 14px; }
+.site-header nav a {
   color: var(--muted);
   font-weight: 550;
   font-size: 0.92rem;
 }
-nav a:hover { color: var(--ink); text-decoration: none; }
-nav a[aria-current="page"] { color: var(--ink); }
+.site-header nav a:hover { color: var(--ink); text-decoration: none; }
+.site-header nav a[aria-current="page"] { color: var(--ink); }
 
 .theme-toggle {
   min-height: 32px;
@@ -215,19 +215,136 @@ article.post code { font-family: ui-monospace, Consolas, "Courier New", monospac
 article.post ul, article.post ol { padding-left: 1.3rem; }
 
 .site-footer {
-  border-top: 1px solid var(--line);
+  margin-top: 56px;
   color: var(--muted);
   font-size: 0.88rem;
-  padding-bottom: 28px;
+  background:
+    linear-gradient(180deg, transparent, var(--accent-soft) 28%, transparent),
+    var(--bg);
+  padding-bottom: 34px;
+}
+.footer-ocean {
+  height: 72px;
+  background:
+    linear-gradient(180deg, rgba(7, 21, 37, 0.08), rgba(7, 21, 37, 0.28)),
+    url("../img/ocean-cover.png") center 40% / cover no-repeat;
+}
+.footer-panel {
+  width: min(var(--max), calc(100% - 40px));
+  margin: -22px auto 0;
+  padding: 22px 22px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.site-footer .wrap {
+  width: 100%;
+  min-height: 44px;
 }
 .footer-motto {
-  margin: 0;
-  padding: 8px 20px 0;
-  text-align: center;
-  color: var(--ink);
-  letter-spacing: 0.08em;
-  font-size: 0.95rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
 }
+.footer-motto .phrase {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-size: 1.02rem;
+  letter-spacing: 0.14em;
+}
+.footer-motto .dot {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.blog-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px 0 24px;
+}
+.blog-side {
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  display: grid;
+  gap: 16px;
+}
+.side-block {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.side-block h2 {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 280px;
+  overflow: auto;
+}
+.search-hit {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.search-hit:hover { text-decoration: none; background: var(--accent-soft); }
+.search-hit strong { font-size: 0.9rem; }
+.hit-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.tag {
+  display: inline-flex;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+#category-nav { display: grid; gap: 4px; }
+.cat-all, .cat-group a { color: var(--ink); }
+.cat-all {
+  display: block;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.cat-all:hover, .cat-group a:hover { text-decoration: none; background: var(--accent-soft); }
+.cat-all.is-active, .cat-group a.is-active { background: var(--accent-soft); }
+.cat-group { margin: 0 0 6px; }
+.cat-group summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.cat-group ul { margin: 0; padding: 0 0 0 14px; }
+.cat-group li { margin: 4px 0; }
+.cat-group li a { color: var(--muted); font-size: 0.9rem; }
+.blog-main .page-head { padding-top: 8px; }
+.blog-main .grid { grid-template-columns: 1fr; }
 
 .poc-shell { padding-bottom: 56px; }
 .poc-layout {
@@ -262,11 +379,12 @@ input, textarea, select {
 }
 
 @media (max-width: 800px) {
-  .grid, .poc-layout { grid-template-columns: 1fr; }
+  .grid, .poc-layout, .blog-shell { grid-template-columns: 1fr; }
   .site-header .wrap, .site-footer .wrap, .header-actions {
     flex-direction: column;
     align-items: flex-start;
   }
   .site-header .wrap, .site-footer .wrap { padding: 12px 0; }
   .cover { height: 180px; min-height: 160px; }
+  .blog-side { position: static; }
 }

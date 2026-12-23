@@ -14,7 +14,7 @@
   </script>
   <link rel="stylesheet" href="../assets/css/site.css" />
 </head>
-<body>
+<body data-root="../">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../index.html">
@@ -32,37 +32,50 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="page-head">
-      <span class="kicker">Blog</span>
-      <h1>기술 블로그</h1>
-      <p class="lead">구현 배경, 실험 결과, 팀 공유용 설명을 글로 남깁니다.</p>
-    </section>
-    <section class="grid">
-      <article class="card">
-        <span class="badge test">TEST</span>
-        <div class="meta">2026-12-23 · 운영</div>
-        <h2><a href="./posts/2026-12-23-tech-note-poc-system.html">기술 블로그와 POC 운영 체계</a></h2>
-        <p>저장소 구조, 배포 방법, 팀 공유 절차를 정리한 첫 테스트 글입니다.</p>
-        <a href="./posts/2026-12-23-tech-note-poc-system.html">읽어보기</a>
-      </article>
-      <article class="card">
-        <span class="badge test">TEST</span>
-        <div class="meta">2026-12-23 · 실험</div>
-        <h2><a href="./posts/2026-12-23-sample-review-board.html">샘플 POC: 팀 리뷰 보드 설계</a></h2>
-        <p>프로토타입을 만들 때 가설, 화면, 확인 항목을 어떻게 적는지 보여 주는 테스트 글입니다.</p>
-        <a href="./posts/2026-12-23-sample-review-board.html">읽어보기</a>
-      </article>
-    </section>
-  </main>
+  <div class="blog-shell">
+    <aside class="blog-side">
+      <section class="side-block">
+        <h2>검색</h2>
+        <label>
+          <span class="muted">키워드, 부분 문자열, #해시태그</span>
+          <input id="blog-search" type="search" placeholder="예: 배포, 리뷰, #POC" autocomplete="off" />
+        </label>
+        <div id="search-results" class="search-results" hidden></div>
+      </section>
+      <section class="side-block">
+        <h2>카테고리</h2>
+        <nav id="category-nav" aria-label="블로그 카테고리"></nav>
+      </section>
+    </aside>
+
+    <main class="blog-main">
+      <section class="page-head">
+        <span class="kicker">Blog</span>
+        <h1>기술 블로그</h1>
+        <p class="lead">왼쪽에서 검색하거나 카테고리를 누르면 해당 글로 바로 들어갑니다.</p>
+      </section>
+      <section class="grid" id="blog-list"></section>
+    </main>
+  </div>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <span>Penbell Tech Note · <span data-year></span></span>
-      <a href="../index.html">홈으로</a>
+    <div class="footer-ocean" aria-hidden="true"></div>
+    <div class="footer-panel">
+      <div class="wrap">
+        <span>Penbell Tech Note · <span data-year></span></span>
+        <a href="../index.html">홈으로</a>
+      </div>
+      <p class="footer-motto">
+        <span class="phrase">우주만큼</span>
+        <span class="dot">·</span>
+        <span class="phrase">바다만큼</span>
+        <span class="dot">·</span>
+        <span class="phrase">모래만큼</span>
+      </p>
     </div>
-    <p class="footer-motto">우주만큼 바다만큼 모래만큼</p>
   </footer>
   <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/catalog.js"></script>
+  <script src="../assets/js/blog-nav.js"></script>
 </body>
 </html>
