@@ -10,7 +10,7 @@ GitHub Pages로 운영하는 기술 블로그와 팀 POC 공간입니다.
 
 | 경로 | 역할 |
 | --- | --- |
-| `index.html` | 홈. 최근 글과 POC를 보여 줍니다. |
+| `index.html` | 홈. 왼쪽 사이드바와 최근 글·POC를 보여 줍니다. |
 | `blog/` | 기술 블로그 목록과 글 |
 | `poc/` | 팀원에게 공유하는 프로토타입 |
 | `assets/` | 공통 스타일과 스크립트 |
@@ -18,7 +18,7 @@ GitHub Pages로 운영하는 기술 블로그와 팀 POC 공간입니다.
 ## 글 추가
 
 1. `blog/posts/`에 HTML 파일을 만듭니다. 기존 글을 복사해 본문만 바꾸고, `<meta name="robots" content="noindex, nofollow, noarchive" />`는 유지합니다.
-2. `assets/js/catalog.js`에 제목, 카테고리, 해시태그, 키워드, 경로를 추가합니다. 왼쪽 검색과 카테고리 메뉴가 이 목록을 사용합니다.
+2. `assets/js/catalog.js`에 제목, 카테고리, 해시태그, 키워드, 경로를 추가합니다. 왼쪽 사이드바의 검색과 페이지 목록이 이 목록을 사용합니다.
 3. `index.html` 홈 카드에도 필요하면 링크를 추가합니다.
 4. `main`에 푸시하면 GitHub Pages가 자동 배포합니다.
 

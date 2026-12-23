@@ -14,64 +14,70 @@
   </script>
   <link rel="stylesheet" href="../assets/css/site.css" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="../index.html">
+<body data-root="../">
+  <div class="app-frame">
+    <aside class="app-side">
+      <a class="side-brand" href="../index.html">
         <strong>Penbell Tech Note</strong>
         <span>기술 기록과 프로토타입</span>
       </a>
-      <div class="header-actions">
-        <nav>
-          <a href="../index.html">홈</a>
-          <a href="../blog/index.html">블로그</a>
-          <a href="./index.html" aria-current="page">POC</a>
-        </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
-      </div>
-    </div>
-  </header>
+      <label class="side-search">
+        <span>검색</span>
+        <input id="blog-search" type="search" placeholder="키워드, 부분 문자열, #해시태그" autocomplete="off" />
+      </label>
+      <div id="search-results" class="search-results" hidden></div>
+      <nav id="page-tree" aria-label="페이지 목록"></nav>
+    </aside>
 
-  <main class="wrap">
-    <section class="page-head">
-      <span class="kicker">Prototype</span>
-      <h1>팀 공유용 POC</h1>
-      <p class="lead">설명 글과 함께 열어 보는 동작 화면입니다. 아래 항목은 배포와 피드백 흐름을 점검하는 샘플입니다.</p>
-    </section>
-    <section class="grid">
-      <article class="card">
-        <span class="badge test">TEST</span>
-        <div class="meta">localStorage · 서버 없음</div>
-        <h2><a href="./team-review-board/index.html">팀 리뷰 보드</a></h2>
-        <p>POC를 본 뒤 의견과 판정을 남기는 최소 기능입니다. 관련 글과 함께 확인하면 됩니다.</p>
-        <a class="btn" href="./team-review-board/index.html">프로토타입 실행</a>
-      </article>
-      <article class="card">
-        <span class="badge">가이드</span>
-        <div class="meta">다음 POC를 올릴 때</div>
-        <h2>새 폴더만 추가하면 됩니다</h2>
-        <p><code>poc/새이름/index.html</code>을 만들고 이 목록에 카드를 추가한 뒤 푸시합니다. 팀원에게는 Pages 주소를 전달합니다.</p>
-        <a href="../blog/posts/2026-12-23-tech-note-poc-system.html">운영 글 보기</a>
-      </article>
-    </section>
-  </main>
+    <div class="app-main">
+      <header class="site-header">
+        <div class="wrap">
+          <a class="brand" href="../index.html">
+            <strong>Penbell Tech Note</strong>
+            <span>기술 기록과 프로토타입</span>
+          </a>
+          <div class="header-actions">
+            <nav>
+              <a href="../index.html">홈</a>
+              <a href="../blog/index.html">블로그</a>
+              <a href="./index.html" aria-current="page">POC</a>
+            </nav>
+            <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
+          </div>
+        </div>
+      </header>
 
-  <footer class="site-footer">
-    <div class="footer-ocean" aria-hidden="true"></div>
-    <div class="footer-panel">
-      <div class="wrap">
-        <span>Penbell Tech Note · <span data-year></span></span>
-        <a href="../index.html">홈으로</a>
-      </div>
-      <p class="footer-motto">
-        <span class="phrase">우주만큼</span>
-        <span class="dot">·</span>
-        <span class="phrase">바다만큼</span>
-        <span class="dot">·</span>
-        <span class="phrase">모래만큼</span>
-      </p>
+      <main class="wrap">
+        <section class="page-head">
+          <span class="kicker">Prototype</span>
+          <h1>팀 공유용 POC</h1>
+          <p class="lead">설명 글과 함께 열어 보는 동작 화면입니다. 아래 항목은 배포와 피드백 흐름을 점검하는 샘플입니다.</p>
+        </section>
+        <section class="grid">
+          <article class="card">
+            <span class="badge test">TEST</span>
+            <div class="meta">localStorage · 서버 없음</div>
+            <h2><a href="./team-review-board/index.html">팀 리뷰 보드</a></h2>
+            <p>POC를 본 뒤 의견과 판정을 남기는 최소 기능입니다. 관련 글과 함께 확인하면 됩니다.</p>
+            <a class="btn" href="./team-review-board/index.html">프로토타입 실행</a>
+          </article>
+          <article class="card">
+            <span class="badge">가이드</span>
+            <div class="meta">다음 POC를 올릴 때</div>
+            <h2>새 폴더만 추가하면 됩니다</h2>
+            <p><code>poc/새이름/index.html</code>을 만들고 이 목록에 카드를 추가한 뒤 푸시합니다. 팀원에게는 Pages 주소를 전달합니다.</p>
+            <a href="../blog/posts/2026-12-23-tech-note-poc-system.html">운영 글 보기</a>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p class="footer-motto">우주만큼 바다만큼 모래만큼</p>
+      </footer>
     </div>
-  </footer>
+  </div>
   <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/catalog.js"></script>
+  <script src="../assets/js/blog-nav.js"></script>
 </body>
 </html>

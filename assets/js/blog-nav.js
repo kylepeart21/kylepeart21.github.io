@@ -3,7 +3,7 @@
   const catalog = window.TECH_NOTE_CATALOG || [];
   const searchInput = document.getElementById("blog-search");
   const resultBox = document.getElementById("search-results");
-  const categoryBox = document.getElementById("category-nav");
+  const treeBox = document.getElementById("page-tree");
   const listBox = document.getElementById("blog-list");
   const currentPath = location.pathname.replace(/\\/g, "/");
 
@@ -47,6 +47,15 @@
     });
   }
 
+  function pagePath(path) {
+    return path.replace(/\\/g, "/").replace(/\/index\.html$/, "/");
+  }
+
+  function isCurrent(href) {
+    const target = new URL(resolve(href), location.href);
+    return pagePath(currentPath) === pagePath(target.pathname);
+  }
+
   function itemLink(item) {
     const tags = item.tags.map((tag) => `<span class="tag">#${tag}</span>`).join("");
     return `
@@ -74,44 +83,53 @@
       : `<p class="muted search-empty">일치하는 글이나 POC가 없습니다.</p>`;
   }
 
-  function grouped() {
-    return catalog.reduce((acc, item) => {
-      acc[item.category] = acc[item.category] || [];
-      acc[item.category].push(item);
-      return acc;
-    }, {});
+  function grouped(type) {
+    return catalog
+      .filter((item) => !type || item.type === type)
+      .reduce((acc, item) => {
+        acc[item.category] = acc[item.category] || [];
+        acc[item.category].push(item);
+        return acc;
+      }, {});
   }
 
-  function renderCategories() {
-    if (!categoryBox) return;
-    const groups = grouped();
-    const params = new URLSearchParams(location.search);
-    const active = params.get("category") || "";
+  function pageLink(href, title, extraClass) {
+    const current = isCurrent(href) ? "is-active" : "";
+    return `<a class="tree-link ${extraClass || ""} ${current}" href="${resolve(href)}">${title}</a>`;
+  }
 
-    categoryBox.innerHTML = `
-      <a class="cat-all ${active ? "" : "is-active"}" href="${resolve("blog/index.html")}">전체 보기</a>
-      ${Object.keys(groups)
-        .map((category) => {
-          const open = !active || active === category;
-          return `
-            <details class="cat-group" ${open ? "open" : ""}>
-              <summary>
-                <a href="${resolve("blog/index.html")}?category=${encodeURIComponent(category)}">${category}</a>
-                <span>${groups[category].length}</span>
-              </summary>
-              <ul>
-                ${groups[category]
-                  .map((item) => {
-                    const href = resolve(item.href);
-                    const current = currentPath.endsWith(item.href) ? "is-active" : "";
-                    return `<li><a class="${current}" href="${href}">${item.title}</a></li>`;
-                  })
-                  .join("")}
-              </ul>
-            </details>
-          `;
-        })
-        .join("")}
+  function renderTree() {
+    if (!treeBox) return;
+    const posts = grouped("글");
+    const pocs = catalog.filter((item) => item.type === "POC");
+
+    treeBox.innerHTML = `
+      ${pageLink("index.html", "홈", "tree-top")}
+      <div class="tree-section">
+        <div class="tree-label">블로그</div>
+        ${pageLink("blog/index.html", "전체 글", "tree-top")}
+        ${Object.keys(posts)
+          .map(
+            (category) => `
+              <details class="tree-group" open>
+                <summary>${category}</summary>
+                <ul>
+                  ${posts[category]
+                    .map((item) => `<li>${pageLink(item.href, item.title)}</li>`)
+                    .join("")}
+                </ul>
+              </details>
+            `
+          )
+          .join("")}
+      </div>
+      <div class="tree-section">
+        <div class="tree-label">POC</div>
+        ${pageLink("poc/index.html", "POC 목록", "tree-top")}
+        <ul class="tree-plain">
+          ${pocs.map((item) => `<li>${pageLink(item.href, item.title)}</li>`).join("")}
+        </ul>
+      </div>
     `;
   }
 
@@ -137,7 +155,7 @@
       .join("");
   }
 
-  renderCategories();
+  renderTree();
   renderList();
 
   if (searchInput) {

@@ -15,65 +15,52 @@
   <link rel="stylesheet" href="../assets/css/site.css" />
 </head>
 <body data-root="../">
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="../index.html">
+  <div class="app-frame">
+    <aside class="app-side">
+      <a class="side-brand" href="../index.html">
         <strong>Penbell Tech Note</strong>
         <span>기술 기록과 프로토타입</span>
       </a>
-      <div class="header-actions">
-        <nav>
-          <a href="../index.html">홈</a>
-          <a href="./index.html" aria-current="page">블로그</a>
-          <a href="../poc/index.html">POC</a>
-        </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="blog-shell">
-    <aside class="blog-side">
-      <section class="side-block">
-        <h2>검색</h2>
-        <label>
-          <span class="muted">키워드, 부분 문자열, #해시태그</span>
-          <input id="blog-search" type="search" placeholder="예: 배포, 리뷰, #POC" autocomplete="off" />
-        </label>
-        <div id="search-results" class="search-results" hidden></div>
-      </section>
-      <section class="side-block">
-        <h2>카테고리</h2>
-        <nav id="category-nav" aria-label="블로그 카테고리"></nav>
-      </section>
+      <label class="side-search">
+        <span>검색</span>
+        <input id="blog-search" type="search" placeholder="키워드, 부분 문자열, #해시태그" autocomplete="off" />
+      </label>
+      <div id="search-results" class="search-results" hidden></div>
+      <nav id="page-tree" aria-label="페이지 목록"></nav>
     </aside>
 
-    <main class="blog-main">
-      <section class="page-head">
-        <span class="kicker">Blog</span>
-        <h1>기술 블로그</h1>
-        <p class="lead">왼쪽에서 검색하거나 카테고리를 누르면 해당 글로 바로 들어갑니다.</p>
-      </section>
-      <section class="grid" id="blog-list"></section>
-    </main>
-  </div>
+    <div class="app-main">
+      <header class="site-header">
+        <div class="wrap">
+          <a class="brand" href="../index.html">
+            <strong>Penbell Tech Note</strong>
+            <span>기술 기록과 프로토타입</span>
+          </a>
+          <div class="header-actions">
+            <nav>
+              <a href="../index.html">홈</a>
+              <a href="./index.html" aria-current="page">블로그</a>
+              <a href="../poc/index.html">POC</a>
+            </nav>
+            <button class="theme-toggle" type="button" data-theme-toggle>다크 모드</button>
+          </div>
+        </div>
+      </header>
 
-  <footer class="site-footer">
-    <div class="footer-ocean" aria-hidden="true"></div>
-    <div class="footer-panel">
-      <div class="wrap">
-        <span>Penbell Tech Note · <span data-year></span></span>
-        <a href="../index.html">홈으로</a>
-      </div>
-      <p class="footer-motto">
-        <span class="phrase">우주만큼</span>
-        <span class="dot">·</span>
-        <span class="phrase">바다만큼</span>
-        <span class="dot">·</span>
-        <span class="phrase">모래만큼</span>
-      </p>
+      <main class="wrap blog-main">
+        <section class="page-head">
+          <span class="kicker">Blog</span>
+          <h1>기술 블로그</h1>
+          <p class="lead">왼쪽 목록에서 글을 고르거나, 검색으로 바로 찾을 수 있습니다.</p>
+        </section>
+        <section class="grid" id="blog-list"></section>
+      </main>
+
+      <footer class="site-footer">
+        <p class="footer-motto">우주만큼 바다만큼 모래만큼</p>
+      </footer>
     </div>
-  </footer>
+  </div>
   <script src="../assets/js/site.js"></script>
   <script src="../assets/js/catalog.js"></script>
   <script src="../assets/js/blog-nav.js"></script>
